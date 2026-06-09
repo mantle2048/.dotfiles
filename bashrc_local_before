@@ -45,5 +45,34 @@ alias setp='export proxy="http://pac-internal.xaminim.com:3129" && export https_
 # alias setp='export proxy="http://10.1.4.213:3128" && export https_proxy=$proxy && export http_proxy=$proxy && export ftp_proxy=$proxy && export no_proxy="localhost,127.0.0.1,*.xaminim.com,10.0.0.0/8"'
 alias unsetp='unset https_proxy; unset http_proxy; unset all_proxy; unset ALL_PROXY;'
 
-alias scc='source .venv/bin/activate'
+scc() {
+  local envs=()
+  local env
+
+  for env in .venv .venv-*; do
+    [ -d "$env/bin" ] || continue
+    envs+=("$(pwd)/$env")
+  done
+
+  if [ "${#envs[@]}" -eq 0 ]; then
+    echo "no .venv found"
+    return 1
+  fi
+
+  local current="${VIRTUAL_ENV:-}"
+  local next="${envs[0]}"
+
+  for i in "${!envs[@]}"; do
+    if [ "$current" = "${envs[$i]}" ]; then
+      next="${envs[$(((i + 1) % ${#envs[@]}))]}"
+      break
+    fi
+  done
+
+  source "$next/bin/activate"
+  echo "activated $(basename "$next")"
+}
+
+alias sdd="deactivate"
+
 export TMPDIR=/jfs-dialogue-mmos02-rs02/yema/tmp/
