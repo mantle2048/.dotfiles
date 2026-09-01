@@ -91,12 +91,11 @@ return {
         ["<C-p>"] = "<CR>",
         ["H"] = "^",
         ["L"] = "$",
-        -- Navigate tabs
         ["<space>bn"] = { "<cmd>tabnew<cr>", desc = "New tab" },
         ["<C-RIGHT>"] = { function() vim.cmd.tabnext() end, desc = "Next tab" },
         ["<C-LEFT>"] = { function() vim.cmd.tabprevious() end, desc = "Previous tab" },
-        -- insert ipdb breakpoint
         ["<F6>"] = { function() require("utils").toggleDebugLine() end, desc = "Toggle ipdb breakpoint" },
+        ["<space><space>"] = { "gcc", remap = true, desc = "Toggle comment line" },
 
         -- tables with just a `desc` key will be registered with which-key if it's installed
         -- this is useful for naming menus
@@ -104,10 +103,8 @@ return {
 
         -- setting a mapping to false will disable it
         -- ["<C-S>"] = false,
-        ["<space><space>"] = { "gcc", remap = true, desc = "Toggle comment line" },
       },
       v = {
-        -- nvim-osc52
         ["<leader>c"] = { function() require("osc52").copy_visual() end, desc = "Copy Given Text in Normal" },
         ["H"] = "^",
         ["L"] = "$",
