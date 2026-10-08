@@ -1,0 +1,4 @@
+interface:
+  display_name: "Filter Development"
+  short_description: "Guide filter development, evaluation, and delivery"
+  default_prompt: "Use $filter-development to inspect this filter repository, identify the next incomplete step, and prepare it while I run jobs and publication commands."
