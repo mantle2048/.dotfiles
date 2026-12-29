@@ -1,6 +1,10 @@
 #!/usr/bin/env bash
 
 yma_dir="$HOME"
+if [ -f "$HOME/.bashrc_local_env" ]; then
+    source "$HOME/.bashrc_local_env"
+fi
+[[ $- == *i* ]] || return 0
 
 # Functions
 source ~/.shell/functions.sh
