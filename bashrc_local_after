@@ -1,13 +1,15 @@
 #!/usr/bin/env bash
 
-yma_dir=/data/users/yma
+yma_dir=$HOME
 
 # alias vim="nvim --appimage-extract-and-run"
 alias vim="nvim"
 # alias nvim="nvim --appimage-extract-and-run"
 
-alias sc='micromamba activate'
-alias sd='micromamba deactivate'
+if command -v micromamba >/dev/null; then
+  alias sc='micromamba activate'
+  alias sd='micromamba deactivate'
+fi
 
 export EDITOR="nvim"
 export VISUAL="nvim"
@@ -18,3 +20,11 @@ alias qq="source $yma_dir/.bashrc"
 alias vv="vim $yma_dir/.bashrc"
 alias vb="vim $yma_dir/.bashrc_local_before"
 alias va="vim $yma_dir/.bashrc_local_after"
+
+if command -v eza >/dev/null; then
+    alias ls='eza -G --color auto --icons -a -s type'
+    alias ll='eza -l --color always --icons -a -s type'
+fi
+if command -v bat >/dev/null; then
+    alias cat='bat -pp --theme="Nord"'
+fi

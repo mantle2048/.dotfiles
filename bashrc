@@ -1,8 +1,6 @@
 #!/usr/bin/env bash
 
-yma_dir=/data/users/yma
-
-export HOME=$yma_dir
+yma_dir="$HOME"
 
 # Functions
 source ~/.shell/functions.sh

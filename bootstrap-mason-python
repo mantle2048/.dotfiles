@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+# Mason puts its bin first on PATH. Redirect only its own venv creation.
+bin=$(cd "$(dirname "$0")" && pwd -P) || exit 1
+if [[ $PWD == "${bin%/bin}/"* && $1 == -m && $2 == venv ]]; then
+    python=$(uv python find --system --managed-python --offline 3.12) || exit 1
+    exec "$python" "$@"
+fi
+
+# Preserve the active project interpreter, even with duplicate PATH entries.
+IFS=: read -ra dirs <<< "$PATH"
+for dir in "${dirs[@]}"; do
+    if [[ -f $dir/python3 && -x $dir/python3 && ! $dir/python3 -ef $0 ]]; then
+        exec "$dir/python3" "$@"
+    fi
+done
+exit 127

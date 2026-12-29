@@ -1,28 +1,13 @@
 #!/usr/bin/env bash
 
-yma_dir=/data/users/yma
-
-export HOME=$yma_dir
-
-export PATH="$yma_dir/.local/bin:$PATH"
-
-export PATH="$yma_dir/bin:$PATH"
-
-[ -f $yma_dir/.fzf.bash ] && source $yma_dir/.fzf.bash
-
-
-eval "$(zoxide init bash)"
-
-
-if [ "$(command -v exa)" ]; then
-    alias ls='exa -G  --color auto --icons -a -s type'
-    alias ll='exa -l --color always --icons -a -s type'
-fi
-
-
-if [ "$(command -v bat)" ]; then
-  alias cat='bat -pp --theme="Nord"'
-fi
+yma_dir="$HOME"
+[ -f "$HOME/.cargo/env" ] && source "$HOME/.cargo/env"
+case ":$PATH:" in
+  *":$HOME/.local/bin:"*) ;;
+  *) export PATH="$HOME/.local/bin:$PATH" ;;
+esac
+[ -f "$HOME/.fzf.bash" ] && source "$HOME/.fzf.bash"
+command -v zoxide >/dev/null && eval "$(zoxide init bash)"
 
 # Set vi as the command line editing mode
 set -o vi
@@ -33,7 +18,7 @@ bind -m vi-command 'Control-l:clear-screen'
 # Bind Control-l to clear screen in vi insert mode
 bind -m vi-insert 'Control-l:clear-screen'
 
-export NVM_DIR="$HOME/.nvm"
+export NVM_DIR="${NVM_DIR:-$HOME/.nvm}"
 [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
 [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
 
@@ -70,7 +55,3 @@ scc() {
 }
 
 alias sdd="deactivate"
-
-export TMPDIR=/data/users/yma/tmp
-
-export PATH="/data/users/yma/software/mosh/mosh-1.4.0/build/bin:$PATH"
